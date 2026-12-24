@@ -6,7 +6,7 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #fff; color: #000; font: 15px Montserrat, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif; }
-  .ticker { overflow: hidden; white-space: nowrap; padding: 12px 0; background: #C3E3E4; }
+  .ticker { overflow: hidden; white-space: nowrap; padding: 12px 0; background: #F2FFFF; }
   .track { display: flex; width: max-content; animation: flow var(--time, 30s) linear infinite; }
   .group { display: flex; }
   .item { padding-right: 5em; }
@@ -17,6 +17,8 @@
     .ticker { overflow-x: auto; }
     .track { animation: none; }
   }
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; justify-content: center; }
 </style>
 </head>
 <body>
@@ -24,8 +26,8 @@
   <div class="track">
     <div class="group">
       <!-- お知らせは1件につき1行。増やすときは行をコピーしてください -->
-      <span class="item">🔖<a href="https://app.notion.com/p/2026-43fce0c887a080fa8daeeaccf1cbba3a?source=copy_link" target="_blank" rel="noopener">2026年卓の一言卓記録</a>を公開しました！</span
-</div>
+      <span class="item">🔖<a href="https://app.notion.com/p/2026-43fce0c887a080fa8daeeaccf1cbba3a?source=copy_link" target="_blank" rel="noopener">2026年卓の一言卓記録</a>を公開しました！</span>
+    </div>
   </div>
 </div>
 <script>
