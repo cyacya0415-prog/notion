@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; color: #000; font: 15px Montserrat, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif; }
+  .ticker { overflow: hidden; white-space: nowrap; padding: 16px 0; }
+  .track { display: flex; width: max-content; animation: flow var(--time, 30s) linear infinite; }
+  .group { display: flex; }
+  .item { padding-right: 5em; }
+  a { color: #999; text-decoration: underline; }
+  a:hover { color: #000; }
+  @keyframes flow { to { transform: translateX(calc(-1 * var(--shift))); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker { overflow-x: auto; }
+    .track { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="ticker">
+  <div class="track">
+    <div class="group">
+      <!-- お知らせは1件につき1行。増やすときは行をコピーしてください -->
+      <span class="item">2026年卓の一言卓記録を公開しました！　<a href="https://app.notion.com/p/2026-43fce0c887a080fa8daeeaccf1cbba3a?source=copy_link" target="_blank" rel="noopener">こちら</a>から</span
+</div>
+  </div>
+</div>
+<script>
+  const SPEED = 60; // 流れる速さ（大きいほど速い）
+  const track = document.querySelector('.track');
+  const group = track.querySelector('.group');
+  const original = group.cloneNode(true);
+
+  function setup() {
+    track.querySelectorAll('.group').forEach((g, i) => { if (i) g.remove(); });
+    const width = group.getBoundingClientRect().width;
+    if (!width) return;
+    const copies = Math.ceil(window.innerWidth / width) + 1;
+    for (let i = 0; i < copies; i++) track.appendChild(original.cloneNode(true));
+    track.style.setProperty('--shift', width + 'px');
+    track.style.setProperty('--time', width / SPEED + 's');
+  }
+  document.fonts.ready.then(setup);
+  window.addEventListener('resize', setup);
+</script>
+</body>
+</html>
